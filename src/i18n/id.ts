@@ -9,6 +9,7 @@ export const id = {
     skipToContent: "Lewati ke konten",
     downloadCta: "Unduh Wisa",
     switchLang: "Ganti bahasa",
+    scrollToTop: "Kembali ke atas",
   },
   nav: {
     features: "Fitur",

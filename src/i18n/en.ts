@@ -11,6 +11,7 @@ export const en: typeof id = {
     skipToContent: "Skip to content",
     downloadCta: "Download Wisa",
     switchLang: "Switch language",
+    scrollToTop: "Back to top",
   },
   nav: {
     features: "Features",

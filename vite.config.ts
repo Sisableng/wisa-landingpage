@@ -1,24 +1,48 @@
+import { readFileSync, writeFileSync } from "node:fs"
 import { resolve } from "node:path"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
-import { defineConfig } from "vite"
-import { SITE } from "./src/config.ts"
+import { defineConfig, type Plugin } from "vite"
+import {
+  PAGES,
+  pageKeyForPath,
+  renderPageHtml,
+  type PageKey,
+} from "./src/lib/page-meta.ts"
 
-function siteHtml() {
-  const url = SITE.url.replace(/\/+$/, "")
-  const tokens: Record<string, string> = {
-    __SITE_NAME__: SITE.name,
-    __SITE_URL__: url,
-    __DOWNLOAD_URL__: SITE.downloadLinks.android,
-  }
+const pageFiles: Record<PageKey, string> = {
+  home: "index.html",
+  terms: "syarat-ketentuan.html",
+  privacy: "kebijakan-privasi.html",
+}
+
+function siteHtml(): Plugin {
+  let building = false
+  let outDir = ""
 
   return {
     name: "site-html",
-    transformIndexHtml: (html: string) =>
-      html.replace(
-        /__SITE_NAME__|__SITE_URL__|__DOWNLOAD_URL__/g,
-        (token) => tokens[token]
-      ),
+    configResolved(config) {
+      building = config.command === "build"
+      outDir = resolve(config.root, config.build.outDir)
+    },
+    transformIndexHtml: {
+      order: "pre",
+      handler(html, ctx) {
+        if (building) return html
+        return renderPageHtml(html, pageKeyForPath(ctx.originalUrl ?? ctx.path))
+      },
+    },
+    closeBundle() {
+      if (!building) return
+      const template = readFileSync(resolve(outDir, "index.html"), "utf8")
+      for (const key of Object.keys(PAGES) as PageKey[]) {
+        writeFileSync(
+          resolve(outDir, pageFiles[key]),
+          renderPageHtml(template, key)
+        )
+      }
+    },
   }
 }
 

@@ -40,15 +40,19 @@ Semua informasi situs terpusat di [`src/config.ts`](src/config.ts) (`SITE`):
 - `releaseRepo` — repo GitHub tempat aset rilis APK berada
 - `downloadLinks.android` — link fallback ke halaman rilis terbaru
 
-Nilai `url` dipakai untuk canonical, Open Graph, dan JSON-LD di `index.html` lewat plugin kecil di `vite.config.ts`. `contactEmail` dan `legalLastUpdated` disuntikkan ke konten legal Markdown di `src/content/legal/`.
+Nilai `url` dipakai untuk canonical, Open Graph, dan JSON-LD. Metadata tiap halaman (judul, deskripsi, canonical, `og:*`, `twitter:*`) diatur di [`src/lib/page-meta.ts`](src/lib/page-meta.ts) dan dirender oleh plugin `siteHtml` di `vite.config.ts` menjadi `dist/index.html`, `dist/syarat-ketentuan.html`, dan `dist/kebijakan-privasi.html`. `contactEmail` dan `legalLastUpdated` disuntikkan ke konten legal Markdown di `src/content/legal/`.
 
-Sebelum rilis, ganti `SITE.url` (masih `https://wisa.example.com`) dan `public/og.svg` dengan gambar Open Graph PNG 1200×630.
+Gambar Open Graph 1200×630 ada di `public/og/`:
+
+- `home.png` untuk `/`
+- `terms.png` untuk `/syarat-ketentuan`
+- `privacy.png` untuk `/kebijakan-privasi`
 
 ## Struktur Proyek
 
 ```text
 .docs/                  PRD dan panduan desain
-public/                 Aset statis (favicon, logo, OG image)
+public/                 Aset statis (favicon, logo, og/*.png)
 src/
   components/           Komponen UI, mockup, TOC, Markdown, layout legal
   components/sections/  Section landing page
@@ -70,4 +74,4 @@ tests/                  Test unit (Bun)
 | `/syarat-ketentuan`  | Syarat & Ketentuan |
 | `/kebijakan-privasi` | Kebijakan Privasi  |
 
-Karena memakai client-side routing, hosting statis perlu fallback SPA (semua path diarahkan ke `index.html`).
+Karena memakai client-side routing, hosting statis perlu fallback SPA (semua path diarahkan ke `index.html`). Di Cloudflare Pages, file `*.html` otomatis disajikan tanpa ekstensi dan path tak dikenal jatuh ke `index.html`.

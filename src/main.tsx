@@ -10,11 +10,9 @@ import { router } from "@/router"
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <I18nProvider>
-      <ReactLenis
-        root
-        options={{ anchors: true, stopInertiaOnNavigate: true }}
-      />
-      <RouterProvider router={router} />
+      <ReactLenis root options={{ anchors: true, stopInertiaOnNavigate: true }}>
+        <RouterProvider router={router} />
+      </ReactLenis>
     </I18nProvider>
   </StrictMode>
 )

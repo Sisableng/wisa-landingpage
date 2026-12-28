@@ -153,7 +153,7 @@
 
   .dock-bar {
     width: calc(100% - var(--dock) * 1.5rem);
-    max-width: calc(100% - var(--dock) * (100% - var(--dock-max, 42rem)));
+    max-width: calc(100% - var(--dock) * (100% - var(--dock-max, 49rem)));
     margin-top: calc(var(--dock) * 0.75rem);
     margin-inline: auto;
     border-style: solid;
@@ -168,7 +168,7 @@
   }
 
   .dock-bar-legal {
-    --dock-max: 24rem;
+    --dock-max: 32rem;
   }
 
   .dock-landing-inner {

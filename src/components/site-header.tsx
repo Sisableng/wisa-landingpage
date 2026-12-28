@@ -49,7 +49,7 @@ export function SiteHeader() {
 
           <nav
             aria-label="Primary"
-            className="dock-nav hidden items-center md:flex"
+            className="dock-nav mx-10 hidden items-center md:flex"
           >
             {navItems.map((item) => (
               <a
@@ -72,7 +72,7 @@ export function SiteHeader() {
               {t.common.downloadCta}
             </Button>
             <Button
-              variant="ghost"
+              variant="outline"
               size="icon-lg"
               className="size-11 rounded-full md:hidden"
               aria-label={open ? t.nav.closeMenu : t.nav.openMenu}

@@ -1,4 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0a0a0a" />
-  <text x="32" y="47" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-style="italic" font-weight="700" fill="#ffffff">W</text>
+  <style>
+    path {
+      fill: #0a0a0a;
+    }
+    @media (prefers-color-scheme: dark) {
+      path {
+        fill: #ffffff;
+      }
+    }
+  </style>
+  <path
+    transform="translate(4 12.46) scale(0.09861)"
+    d="M279.07,396.27h0c-77.97,0-149.34-43.79-184.67-113.3L8.56,114.09C-17.8,62.22,19.89.8,78.07.8h0L279.07,396.27ZM320.17,147.1L245.74.67h0c-58.18,0-95.87,61.42-69.51,113.29l22.56,44.37c35.32,69.51,106.69,113.29,184.66,113.29h0L320.17,147.1ZM383.82,272.35l-63.37,123.79h0c57.82,0,95.26-61.04,69.07-112.58L383.82,272.35ZM457,0l64.01,124,5.29-10.25C553.09,61.85,515.41,0,457,0h0ZM559.33,282.18L415.91,0h0c-58.18,0-95.87,61.43-69.51,113.3l143.42,282.17h0C548,395.47,585.69,334.05,559.33,282.18Z"
+  />
 </svg>

@@ -183,7 +183,7 @@
   }
 
   .dock-logo {
-    width: calc(3.5rem - var(--dock) * 1rem);
+    width: 2.5rem;
   }
 
   .dock-nav {
@@ -242,7 +242,7 @@
 
   @media (min-width: 48rem) {
     .dock-logo {
-      width: calc(3rem - var(--dock) * 0.75rem);
+      width: 3rem;
     }
   }
 

@@ -33,7 +33,7 @@ export function SiteHeader() {
       ref={headerRef}
       className="dock-scope pointer-events-none fixed inset-x-0 top-0 z-50"
     >
-      <div className="dock-bar dock-bar-fade pointer-events-auto">
+      <div className="dock-bar pointer-events-auto">
         <div className="dock-landing-inner mx-auto flex w-full max-w-360 items-center justify-between">
           <Link
             to="/"

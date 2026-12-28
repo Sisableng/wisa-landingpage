@@ -157,7 +157,7 @@
     margin-top: calc(var(--dock) * 0.75rem);
     margin-inline: auto;
     border-style: solid;
-    border-color: #e5e5e5;
+    border-color: rgb(229 229 229 / var(--dock));
     border-width: calc(var(--dock) * 1px) calc(var(--dock) * 1px) 1px;
     border-radius: calc(var(--dock) * 2.5rem);
     background-color: rgb(255 255 255 / calc(0.9 - var(--dock) * 0.05));
@@ -165,10 +165,6 @@
       calc(var(--dock) * -0.1875rem) rgb(0 0 0 / calc(var(--dock) * 0.05));
     -webkit-backdrop-filter: blur(calc(0.75rem + var(--dock) * 0.75rem));
     backdrop-filter: blur(calc(0.75rem + var(--dock) * 0.75rem));
-  }
-
-  .dock-bar-fade {
-    border-color: rgb(229 229 229 / var(--dock));
   }
 
   .dock-bar-legal {

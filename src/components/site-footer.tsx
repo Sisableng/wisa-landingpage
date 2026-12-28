@@ -21,7 +21,7 @@ export function SiteFooter({
   const anchorBase = linkToLanding ? "/" : ""
 
   return (
-    <footer className="bg-white">
+    <footer className="bg-background">
       <div className="shell py-14 sm:py-16">
         <div className="grid gap-10 md:grid-cols-12">
           <div className="md:col-span-6">

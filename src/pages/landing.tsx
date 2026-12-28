@@ -19,7 +19,7 @@ export function LandingPage() {
   useReveal()
 
   return (
-    <div className="min-h-svh bg-white text-neutral-950">
+    <div className="min-h-svh bg-background text-neutral-950">
       <a
         href="#konten"
         className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-60 focus:rounded-full focus:bg-black focus:px-4 focus:py-2.5 focus:text-sm focus:text-white"

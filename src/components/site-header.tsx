@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react"
 import { Link } from "@tanstack/react-router"
-import { Menu, X } from "lucide-react"
+import { DotIcon, Menu, X } from "lucide-react"
 import { LangSwitch } from "@/components/lang-switch"
 import { Button } from "@/components/ui/button"
 import { useI18n } from "@/i18n"
 import { useDockProgress } from "@/lib/use-dock-progress"
+import { cn } from "@/lib/utils"
 import Logo from "./logo"
 
 const navItems = [
@@ -85,25 +86,28 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {open && (
-        <div
-          id="mobile-menu"
-          className="dock-menu pointer-events-auto md:hidden"
-        >
-          <nav aria-label="Mobile" className="dock-menu-nav flex flex-col">
-            {navItems.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="border-b border-neutral-100 py-4 text-2xl font-medium tracking-tight last:border-b-0"
-              >
-                {t.nav[item.key]}
-              </a>
-            ))}
-          </nav>
-        </div>
-      )}
+      <div
+        id="mobile-menu"
+        inert={!open}
+        className={cn(
+          "dock-menu pointer-events-auto md:hidden",
+          open && "dock-menu-open"
+        )}
+      >
+        <nav aria-label="Mobile" className="dock-menu-nav flex flex-col">
+          {navItems.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-1.5 border-b border-neutral-100 py-4 text-base font-medium tracking-tight last:border-b-0"
+            >
+              <DotIcon />
+              {t.nav[item.key]}
+            </a>
+          ))}
+        </nav>
+      </div>
     </header>
   )
 }

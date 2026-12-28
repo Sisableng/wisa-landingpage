@@ -27,6 +27,7 @@ export function LandingPage() {
         {t.common.skipToContent}
       </a>
       <SiteHeader />
+      <div aria-hidden="true" className="h-[77px] md:h-[81px]" />
       <main id="konten">
         <Hero />
         <Benefits />

@@ -5,12 +5,11 @@ import { LangSwitch } from "@/components/lang-switch"
 import { SiteFooter } from "@/components/site-footer"
 import { SITE } from "@/config"
 import { useI18n } from "@/i18n"
-import { useDocked } from "@/lib/use-docked"
-import { cn } from "@/lib/utils"
+import { useDockProgress } from "@/lib/use-dock-progress"
 
 export function LegalLayout({ children }: { children: ReactNode }) {
   const { t } = useI18n()
-  const docked = useDocked()
+  const headerRef = useDockProgress()
 
   return (
     <div className="min-h-svh bg-white text-neutral-950">
@@ -21,28 +20,16 @@ export function LegalLayout({ children }: { children: ReactNode }) {
         {t.common.skipToContent}
       </a>
 
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-        <div
-          className={cn(
-            "pointer-events-auto mx-auto border-solid transition-all duration-300 ease-out motion-reduce:transition-none",
-            docked
-              ? "mt-3 w-[calc(100%-1.5rem)] max-w-sm rounded-full border border-neutral-200 bg-white/85 shadow-lg shadow-black/5 backdrop-blur-xl"
-              : "w-full max-w-[100vw] rounded-none border-b border-neutral-200 bg-white/90 backdrop-blur-md"
-          )}
-        >
-          <div
-            className={cn(
-              "mx-auto flex w-full max-w-360 items-center justify-between gap-3 transition-[padding,gap] duration-300 ease-out motion-reduce:transition-none",
-              docked ? "px-4 py-2" : "px-5 py-3.5 sm:px-8 lg:px-16"
-            )}
-          >
+      <header
+        ref={headerRef}
+        className="dock-scope pointer-events-none fixed inset-x-0 top-0 z-50"
+      >
+        <div className="dock-bar dock-bar-legal pointer-events-auto">
+          <div className="dock-legal-inner mx-auto flex w-full max-w-360 items-center justify-between gap-3">
             <Link
               to="/"
               aria-label={t.common.brandAria}
-              className={cn(
-                "shrink-0 leading-none font-semibold tracking-[-0.04em] transition-[font-size] duration-300 ease-out motion-reduce:transition-none",
-                docked ? "text-xl" : "text-[1.6rem]"
-              )}
+              className="dock-brand shrink-0 leading-none font-semibold tracking-[-0.04em]"
             >
               {SITE.name}
               <span className="text-neutral-400">.</span>

@@ -4,8 +4,7 @@ import { Menu, X } from "lucide-react"
 import { LangSwitch } from "@/components/lang-switch"
 import { Button } from "@/components/ui/button"
 import { useI18n } from "@/i18n"
-import { useDocked } from "@/lib/use-docked"
-import { cn } from "@/lib/utils"
+import { useDockProgress } from "@/lib/use-dock-progress"
 import Logo from "./logo"
 
 const navItems = [
@@ -17,7 +16,7 @@ const navItems = [
 
 export function SiteHeader() {
   const { t } = useI18n()
-  const docked = useDocked()
+  const headerRef = useDockProgress()
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
@@ -30,43 +29,26 @@ export function SiteHeader() {
   }, [open])
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-      <div
-        className={cn(
-          "pointer-events-auto mx-auto border-solid transition-all duration-300 ease-out motion-reduce:transition-none",
-          docked
-            ? "mt-3 w-[calc(100%-1.5rem)] max-w-2xl rounded-full border border-neutral-200 bg-white/85 shadow-lg shadow-black/5 backdrop-blur-xl"
-            : "w-full max-w-[100vw] rounded-none border-b border-transparent bg-white/90 backdrop-blur-md"
-        )}
-      >
-        <div
-          className={cn(
-            "mx-auto flex w-full max-w-360 items-center justify-between transition-[padding,gap] duration-300 ease-out motion-reduce:transition-none",
-            docked
-              ? "gap-2 px-3 py-2 sm:gap-4 sm:px-4"
-              : "gap-2 px-5 py-4 sm:px-8 lg:px-16"
-          )}
-        >
+    <header
+      ref={headerRef}
+      className="dock-scope pointer-events-none fixed inset-x-0 top-0 z-50"
+    >
+      <div className="dock-bar dock-bar-fade pointer-events-auto">
+        <div className="dock-landing-inner mx-auto flex w-full max-w-360 items-center justify-between">
           <Link
             to="/"
             aria-label={t.common.brandAria}
             onClick={() => setOpen(false)}
             className="shrink-0"
           >
-            <Logo
-              className={cn(
-                "transition-[width,height] duration-300 ease-out motion-reduce:transition-none",
-                docked ? "size-10 md:size-9" : "md:size-12"
-              )}
-            />
+            <span className="dock-logo block">
+              <Logo style={{ width: "100%", height: "auto" }} />
+            </span>
           </Link>
 
           <nav
             aria-label="Primary"
-            className={cn(
-              "hidden items-center transition-[gap] duration-300 ease-out motion-reduce:transition-none md:flex",
-              docked ? "gap-5" : "gap-8"
-            )}
+            className="dock-nav hidden items-center md:flex"
           >
             {navItems.map((item) => (
               <a
@@ -84,10 +66,7 @@ export function SiteHeader() {
             <Button
               nativeButton={false}
               render={<a href="#unduh" />}
-              className={cn(
-                "h-11 rounded-full bg-black text-[11px] font-medium text-white hover:bg-neutral-800 sm:text-sm",
-                docked ? "px-3 sm:px-3.5" : "px-3 sm:px-5"
-              )}
+              className="h-11 rounded-full bg-black px-3 text-[11px] font-medium text-white transition-colors hover:bg-neutral-800 sm:px-[calc(1.25rem_-_var(--dock)*0.375rem)] sm:text-sm"
             >
               {t.common.downloadCta}
             </Button>
@@ -109,17 +88,9 @@ export function SiteHeader() {
       {open && (
         <div
           id="mobile-menu"
-          className={cn(
-            "pointer-events-auto transition-all duration-300 ease-out motion-reduce:transition-none md:hidden",
-            docked
-              ? "mx-auto mt-2 w-[calc(100%-1.5rem)] max-w-2xl rounded-3xl border border-neutral-200 bg-white/95 shadow-lg shadow-black/5 backdrop-blur-xl"
-              : "w-full border-t border-neutral-200 bg-white"
-          )}
+          className="dock-menu pointer-events-auto md:hidden"
         >
-          <nav
-            aria-label="Mobile"
-            className={cn("flex flex-col", docked ? "px-3 py-1" : "shell py-2")}
-          >
+          <nav aria-label="Mobile" className="dock-menu-nav flex flex-col">
             {navItems.map((item) => (
               <a
                 key={item.href}

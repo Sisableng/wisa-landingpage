@@ -13,7 +13,7 @@ export function Download() {
   )
 
   return (
-    <section id="unduh" className="bg-background py-20 sm:py-28">
+    <section id="unduh" className="bg-white py-20 sm:py-28">
       <div className="shell">
         <SectionMeta label={d.label} index="07 / 09" />
 

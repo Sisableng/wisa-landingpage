@@ -34,7 +34,7 @@ export function Features() {
   const goalPct = Math.round((goal.saved / goal.target) * 100)
 
   return (
-    <section id="fitur" className="bg-background py-20 sm:py-28">
+    <section id="fitur" className="bg-white py-20 sm:py-28">
       <div className="shell">
         <SectionMeta label={f.label} index="03 / 09" />
 

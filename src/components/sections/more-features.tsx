@@ -16,7 +16,7 @@ export function MoreFeatures() {
   const m = t.moreFeatures
 
   return (
-    <section id="fitur-lainnya" className="bg-background py-16 sm:py-20">
+    <section id="fitur-lainnya" className="bg-white py-16 sm:py-20">
       <div className="shell">
         <SectionMeta label={m.label} index="05 / 09" />
         <ul

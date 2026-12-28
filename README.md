@@ -48,6 +48,11 @@ Gambar Open Graph 1200×630 ada di `public/og/`:
 - `terms.png` untuk `/syarat-ketentuan`
 - `privacy.png` untuk `/kebijakan-privasi`
 
+File SEO statis:
+
+- `public/robots.txt` — mengizinkan crawling dan menunjuk ke sitemap.
+- `public/sitemap.xml` — daftar ketiga halaman; perbarui jika menambah route.
+
 ## Struktur Proyek
 
 ```text

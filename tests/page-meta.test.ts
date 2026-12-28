@@ -53,4 +53,22 @@ describe("page metadata", () => {
     )
     expect(home).not.toMatch(/__[A-Z][A-Z_]*__/)
   })
+
+  test("keeps robots.txt and sitemap.xml in sync with pages", () => {
+    const robots = readFileSync(
+      new URL("../public/robots.txt", import.meta.url),
+      "utf8"
+    )
+    const sitemap = readFileSync(
+      new URL("../public/sitemap.xml", import.meta.url),
+      "utf8"
+    )
+
+    expect(robots).toContain("Allow: /")
+    expect(robots).toContain(`Sitemap: ${PAGES.home.url}sitemap.xml`)
+
+    for (const page of Object.values(PAGES)) {
+      expect(sitemap).toContain(`<loc>${page.url}</loc>`)
+    }
+  })
 })

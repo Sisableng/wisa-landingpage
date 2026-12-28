@@ -8,6 +8,7 @@ Landing page untuk **Wisa**, aplikasi pencatat keuangan pribadi offline-first un
 - Section lengkap: hero, manfaat, fitur, cara kerja, privasi, unduhan, FAQ, dan CTA akhir.
 - Halaman **Syarat & Ketentuan** (`/syarat-ketentuan`) dan **Kebijakan Privasi** (`/kebijakan-privasi`) yang dirender dari Markdown, lengkap dengan daftar isi otomatis dan scroll spy.
 - Tombol unduh mengambil aset `.apk` dari rilis terbaru repo [`Sisableng/financial-tracker-public`](https://github.com/Sisableng/financial-tracker-public) melalui GitHub API. Jika gagal, tombol mengarah ke halaman rilis terbaru.
+- Smooth scroll dengan [Lenis](https://github.com/darkroomengineering/lenis) untuk scroll halaman dan anchor; otomatis nonaktif saat `prefers-reduced-motion`.
 - Desain monokrom editorial yang responsif dan menghormati `prefers-reduced-motion`.
 
 ## Menjalankan

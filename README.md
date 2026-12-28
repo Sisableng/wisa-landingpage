@@ -42,7 +42,7 @@ Semua informasi situs terpusat di [`src/config.ts`](src/config.ts) (`SITE`):
 - `releaseRepo` — repo GitHub tempat aset rilis APK berada
 - `downloadLinks.android` — link fallback ke halaman rilis terbaru
 
-Nilai `url` dipakai untuk canonical, Open Graph, dan JSON-LD. Metadata tiap halaman (judul, deskripsi, canonical, `og:*`, `twitter:*`) diatur di [`src/lib/page-meta.ts`](src/lib/page-meta.ts) dan dirender oleh plugin `siteHtml` di `vite.config.ts` menjadi `dist/index.html`, `dist/syarat-ketentuan.html`, dan `dist/kebijakan-privasi.html`. `contactEmail` dan `legalLastUpdated` disuntikkan ke konten legal Markdown di `src/content/legal/`.
+Nilai `url` dipakai untuk canonical, Open Graph, dan JSON-LD. Metadata tiap halaman (judul, deskripsi, canonical, `og:*`, `twitter:*`) diatur di [`src/lib/page-meta.ts`](src/lib/page-meta.ts) dan dirender oleh plugin `siteHtml` di `vite.config.ts` menjadi `dist/index.html`, `dist/syarat-ketentuan.html`, `dist/kebijakan-privasi.html`, dan `dist/404.html` (noindex, tanpa canonical/JSON-LD). `contactEmail` dan `legalLastUpdated` disuntikkan ke konten legal Markdown di `src/content/legal/`. Saat navigasi client-side, `src/lib/use-page-meta.ts` ikut memperbarui title, description, canonical, dan tag sosial.
 
 Gambar Open Graph 1200×630 ada di `public/og/`:
 
@@ -54,6 +54,7 @@ File SEO statis:
 
 - `public/robots.txt` — mengizinkan crawling dan menunjuk ke sitemap.
 - `public/sitemap.xml` — daftar ketiga halaman; perbarui jika menambah route.
+- `public/_headers` — cache immutable untuk aset ber-hash di `/assets/*` (Cloudflare Pages).
 
 ## Struktur Proyek
 
@@ -81,4 +82,4 @@ tests/                  Test unit (Bun)
 | `/syarat-ketentuan`  | Syarat & Ketentuan |
 | `/kebijakan-privasi` | Kebijakan Privasi  |
 
-Karena memakai client-side routing, hosting statis perlu fallback SPA (semua path diarahkan ke `index.html`). Di Cloudflare Pages, file `*.html` otomatis disajikan tanpa ekstensi dan path tak dikenal jatuh ke `index.html`.
+Di Cloudflare Pages, file `*.html` otomatis disajikan tanpa ekstensi (mis. `syarat-ketentuan.html` di `/syarat-ketentuan`), dan path tak dikenal disajikan lewat `404.html` dengan status 404.

@@ -2,6 +2,7 @@ import { SITE } from "../config.ts"
 import { id } from "../i18n/id.ts"
 
 export type PageKey = "home" | "terms" | "privacy"
+export type MetaKey = PageKey | "notFound"
 
 export type PageMeta = {
   path: string
@@ -10,6 +11,7 @@ export type PageMeta = {
   image: string
   url: string
   imageUrl: string
+  indexable: boolean
 }
 
 const siteUrl = SITE.url.replace(/\/+$/, "")
@@ -26,6 +28,7 @@ const page = (
   image,
   url: `${siteUrl}${path}`,
   imageUrl: `${siteUrl}${image}`,
+  indexable: true,
 })
 
 export const PAGES = {
@@ -43,6 +46,16 @@ export const PAGES = {
     "/og/privacy.png"
   ),
 } satisfies Record<PageKey, PageMeta>
+
+export const NOT_FOUND: PageMeta = {
+  path: "/404.html",
+  title: `404 — ${SITE.name}`,
+  description: id.notFound.description,
+  image: "/og/default.png",
+  url: siteUrl,
+  imageUrl: `${siteUrl}/og/default.png`,
+  indexable: false,
+}
 
 export function pageKeyForPath(path: string): PageKey {
   const pathname = path.split(/[?#]/, 1)[0].replace(/\/+$/, "") || "/"
@@ -66,8 +79,8 @@ function escapeHtml(value: string) {
   return value.replace(/[&<>"]/g, (char) => HTML_ESCAPES[char])
 }
 
-export function renderPageHtml(html: string, key: PageKey) {
-  const page = PAGES[key]
+export function renderPageHtml(html: string, key: MetaKey) {
+  const page = key === "notFound" ? NOT_FOUND : PAGES[key]
   const values: Record<string, string> = {
     __SITE_NAME__: SITE.name,
     __SITE_URL__: siteUrl,
@@ -77,7 +90,20 @@ export function renderPageHtml(html: string, key: PageKey) {
     __PAGE_URL__: page.url,
     __PAGE_OG_IMAGE__: page.imageUrl,
   }
-  const rendered = html.replace(TOKEN_RE, (token) => escapeHtml(values[token]))
+  let rendered = html.replace(TOKEN_RE, (token) => escapeHtml(values[token]))
+
+  if (!page.indexable) {
+    rendered = rendered
+      .replace(
+        '<meta name="robots" content="index, follow, max-image-preview:large" />',
+        '<meta name="robots" content="noindex, follow" />'
+      )
+      .replace(/\n\s*<link rel="canonical"[^>]*\/>/, "")
+      .replace(
+        /\n\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/,
+        ""
+      )
+  }
 
   if (/__[A-Z][A-Z_]*__/.test(rendered)) {
     throw new Error(`Unresolved HTML token for page "${key}"`)

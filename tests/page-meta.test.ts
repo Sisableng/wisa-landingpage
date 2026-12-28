@@ -52,6 +52,29 @@ describe("page metadata", () => {
       /property="og:image"\s+content="https:\/\/wisa\.wildanm\.my\.id\/og\/home\.png"/
     )
     expect(home).not.toMatch(/__[A-Z][A-Z_]*__/)
+    expect(home).toContain(
+      '<meta name="robots" content="index, follow, max-image-preview:large" />'
+    )
+  })
+
+  test("renders a noindex 404 page without canonical or structured data", () => {
+    const notFound = renderPageHtml(indexHtml, "notFound")
+
+    expect(notFound).toContain("<title>404 — Wisa</title>")
+    expect(notFound).toContain(
+      '<meta name="robots" content="noindex, follow" />'
+    )
+    expect(notFound).not.toContain('rel="canonical"')
+    expect(notFound).not.toContain("application/ld+json")
+    expect(notFound).toMatch(
+      /property="og:image"\s+content="https:\/\/wisa\.wildanm\.my\.id\/og\/default\.png"/
+    )
+    expect(notFound).not.toMatch(/__[A-Z][A-Z_]*__/)
+    expect(
+      existsSync(
+        fileURLToPath(new URL("../public/og/default.png", import.meta.url))
+      )
+    ).toBe(true)
   })
 
   test("keeps robots.txt and sitemap.xml in sync with pages", () => {

@@ -11,6 +11,7 @@ import { extractToc } from "@/lib/toc"
 import { usePageMeta } from "@/lib/use-page-meta"
 
 type LegalDocumentProps = {
+  pageKey: "terms" | "privacy"
   label: string
   title: string
   description: string
@@ -18,6 +19,7 @@ type LegalDocumentProps = {
 }
 
 export function LegalDocument({
+  pageKey,
   label,
   title,
   description,
@@ -34,7 +36,7 @@ export function LegalDocument({
   )
   const headings = useMemo(() => extractToc(resolved), [resolved])
 
-  usePageMeta(title, description)
+  usePageMeta(pageKey, title, description)
 
   return (
     <LegalLayout>

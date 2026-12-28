@@ -42,6 +42,10 @@ function siteHtml(): Plugin {
           renderPageHtml(template, key)
         )
       }
+      writeFileSync(
+        resolve(outDir, "404.html"),
+        renderPageHtml(template, "notFound")
+      )
     },
   }
 }

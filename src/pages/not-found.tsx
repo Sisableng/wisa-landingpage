@@ -1,9 +1,12 @@
 import { Link } from "@tanstack/react-router"
 import { ArrowLeft } from "lucide-react"
+import { SITE } from "@/config"
 import { useI18n } from "@/i18n"
+import { usePageMeta } from "@/lib/use-page-meta"
 
 export function NotFoundPage() {
   const { t } = useI18n()
+  usePageMeta("notFound", `404 — ${SITE.name}`, t.notFound.description)
 
   return (
     <main className="flex min-h-svh flex-col items-center justify-center bg-stone-50 px-5 text-center text-neutral-950">

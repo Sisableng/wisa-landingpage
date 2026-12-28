@@ -9,6 +9,7 @@ export function TermsPage() {
 
   return (
     <LegalDocument
+      pageKey="terms"
       label={legal.label}
       title={legal.title}
       description={legal.description}

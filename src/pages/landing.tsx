@@ -15,7 +15,7 @@ import { useReveal } from "@/lib/use-reveal"
 
 export function LandingPage() {
   const { t } = useI18n()
-  usePageMeta(t.meta.title, t.meta.description)
+  usePageMeta("home", t.meta.title, t.meta.description)
   useReveal()
 
   return (

@@ -9,6 +9,7 @@ export function PrivacyPage() {
 
   return (
     <LegalDocument
+      pageKey="privacy"
       label={legal.label}
       title={legal.title}
       description={legal.description}
